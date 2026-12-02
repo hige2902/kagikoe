@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Kagikoe auto read",
+  "version": "0.2.0",
+  "description": "Send completed sentences to the local kagikoe receiver (127.0.0.1 only).",
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:8765/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://muse.ai/*"],
+      "js": ["site-config.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
